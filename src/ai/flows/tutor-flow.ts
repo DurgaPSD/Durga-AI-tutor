@@ -41,7 +41,7 @@ const tutorFlow = ai.defineFlow(
     outputSchema: TutorFlowOutputSchema,
   },
   async ({ subject, history }) => {
-    const { text } = await ai.generate({
+    const response = await ai.generate({
       model: 'googleai/gemini-2.5-flash',
       system: `You are a helpful tutor. The user has selected the subject: "${subject}".
       
@@ -56,6 +56,6 @@ VERY STRICT RULES:
       })),
     });
 
-    return text ?? '';
+    return response.text;
   }
 );
