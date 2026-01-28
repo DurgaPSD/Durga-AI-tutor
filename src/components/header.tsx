@@ -1,7 +1,7 @@
 'use client'; // This needs to be a client component to use hooks
 
 import Link from 'next/link';
-import { BookOpen } from 'lucide-react';
+import { BookOpen, Bot } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useUser } from '@/firebase';
 import { UserAvatar } from '@/components/auth/user-avatar';
@@ -19,11 +19,20 @@ export function Header() {
       <nav className="ml-auto flex gap-4 sm:gap-6 items-center">
         {isUserLoading ? (
           <div className="flex items-center gap-4">
+            <Skeleton className="h-8 w-24" />
             <Skeleton className="h-8 w-20" />
             <Skeleton className="h-8 w-8 rounded-full" />
           </div>
         ) : user ? (
-          <UserAvatar />
+          <>
+            <Button variant="ghost" asChild>
+              <Link href="/ai-tutor" prefetch={false}>
+                <Bot className="mr-2 h-4 w-4" />
+                AI Tutor
+              </Link>
+            </Button>
+            <UserAvatar />
+          </>
         ) : (
           <>
             <Button variant="ghost" asChild>

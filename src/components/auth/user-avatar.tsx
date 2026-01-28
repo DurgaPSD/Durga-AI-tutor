@@ -14,6 +14,7 @@ import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/fireb
 import { LogOut } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { doc } from 'firebase/firestore';
+import { getInitials } from '@/lib/utils';
 
 export function UserAvatar() {
   const { user } = useUser();
@@ -39,17 +40,6 @@ export function UserAvatar() {
 
   const displayName = userProfile ? `${userProfile.firstName} ${userProfile.lastName}` : user.displayName;
   
-  const getInitials = (name: string | null | undefined) => {
-    if (!name) return 'U';
-    const names = name.split(' ');
-    if (names.length > 1 && names[0] && names[1]) {
-      return `${names[0][0]}${names[1][0]}`;
-    }
-    if (names.length > 0 && names[0]) {
-      return names[0][0];
-    }
-    return 'U';
-  };
 
   return (
     <DropdownMenu>
