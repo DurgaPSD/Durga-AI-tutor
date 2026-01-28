@@ -17,6 +17,8 @@ type Message = {
   content: string;
 };
 
+const STOP_KEYWORDS = ['stop', 'end', 'restart', 'end chat'];
+
 export default function AiTutorPage() {
   const { user } = useUser();
   const [subject, setSubject] = useState<string | null>(null);
@@ -60,7 +62,7 @@ export default function AiTutorPage() {
       ]);
       setIsLoading(false);
     } else {
-      if (userMessage.toLowerCase().match(/^(stop|end|restart|end chat)$/)) {
+      if (STOP_KEYWORDS.includes(userMessage.toLowerCase())) {
         setSubject(null);
         setMessages([
           {
@@ -73,11 +75,9 @@ export default function AiTutorPage() {
       }
       
       try {
-        const historyForAI = newMessages.filter(m => !(m.role === 'model' && (m.content.startsWith("Great! Let's talk about") || m.content.startsWith("Which subject do you want to chat with me about?"))));
-
         const response = await askTutor({
           subject,
-          history: historyForAI,
+          history: newMessages,
         });
         setMessages([...newMessages, { role: 'model', content: response }]);
       } catch (error) {
@@ -156,6 +156,7 @@ export default function AiTutorPage() {
                   placeholder={subject ? `Ask about ${subject}...` : "Tell me a subject to get started"}
                   disabled={isLoading}
                   className="py-6 text-base"
+                  suppressHydrationWarning
                 />
                 <Button size="lg" type="submit" disabled={isLoading || !inputValue.trim()}>
                   Send
