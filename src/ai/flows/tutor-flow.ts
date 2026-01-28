@@ -56,6 +56,6 @@ VERY STRICT RULES:
       })),
     });
 
-    return text;
+    return text ?? '';
   }
 );
