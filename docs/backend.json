@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user profile in the TutorConnect application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user profile."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the user.",
+          "format": "email"
+        },
+        "profilePicture": {
+          "type": "string",
+          "description": "URL of the user's profile picture.",
+          "format": "uri"
+        },
+        "bio": {
+          "type": "string",
+          "description": "A short biography or description of the user."
+        },
+        "isTutor": {
+          "type": "boolean",
+          "description": "Indicates whether the user is a tutor or a student."
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email",
+        "isTutor"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profiles. The 'userId' parameter corresponds to the Firebase Authentication UID. No denormalized authorization data is needed because access control is based on path ownership.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, matching the Firebase Authentication UID."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support user authentication and profile management for the TutorConnect application. User profiles are stored in a dedicated collection (`/users/{userId}`) to ensure clear ownership and easy management of user data. This structure adheres to the principle of path-based ownership, simplifying security rules. Each user document is uniquely identified by their `userId`, which corresponds to the Firebase Authentication UID, thereby simplifying data retrieval and authorization processes. Since all data related to a user is contained within their own document, there's no reliance on `get()` calls to other documents for authorization, upholding Authorization Independence.\n\nThe structure supports required QAPs. Because user profiles are segregated into individual documents under the `/users/{userId}` collection, listing users is inherently secure as rules can be written to only allow authenticated users to access their profile data. There is no need to filter documents based on content, addressing QAP requirements effectively."
+  }
+}
